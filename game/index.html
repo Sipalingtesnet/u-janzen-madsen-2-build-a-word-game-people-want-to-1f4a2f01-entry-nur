@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Loop</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Title / how-to screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-card">
+      <h1 class="game-title">Letter <span class="loop-word">Loop</span></h1>
+      <p class="tagline">Chain words. Close the loop. Beat the clock.</p>
+      <div class="howto-panel">
+        <h2>How to Play</h2>
+        <p class="rules-text">
+          Type a word that starts with the <strong>last letter</strong> of the last word.
+          Real words only, no repeats. 90 seconds, 3 lives.
+        </p>
+        <p class="twist-text">
+          <strong>The twist:</strong> Close the loop for <strong>+25</strong>.
+          Earn <strong>wild tiles</strong> every 5 links.
+        </p>
+        <div class="controls-list">
+          <h3>Controls</h3>
+          <ul>
+            <li><span class="key">A-Z</span> Type letters</li>
+            <li><span class="key">Enter</span> Submit word</li>
+            <li><span class="key">Backspace</span> Delete letter</li>
+            <li><span class="key">Ctrl+H</span> Hint (costs 10 pts)</li>
+            <li><span class="key">Ctrl+W</span> Use wild tile</li>
+            <li><span class="key">Ctrl+P / Esc</span> Pause</li>
+            <li><span class="key">Ctrl+R</span> Restart</li>
+            <li><span class="key">Mouse</span> Click all buttons</li>
+          </ul>
+        </div>
+      </div>
+      <button id="start-btn" class="btn btn-primary">START</button>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="play-screen" class="screen hidden">
+    <div id="hud-top">
+      <div id="timer-wrap">
+        <div id="timer-bar"></div>
+        <span id="timer-text">90</span>
+      </div>
+      <div id="score-wrap">
+        <span class="hud-label">SCORE</span>
+        <span id="score-value">0</span>
+      </div>
+    </div>
+    <div id="hud-mid">
+      <div id="combo-wrap">
+        <span class="hud-label">COMBO</span>
+        <span id="combo-value">x1</span>
+      </div>
+      <div id="hearts-wrap">
+        <span class="heart">&#9829;</span>
+        <span class="heart">&#9829;</span>
+        <span class="heart">&#9829;</span>
+      </div>
+      <div id="chain-wrap">
+        <span class="hud-label">CHAIN</span>
+        <span id="chain-value">0</span>
+      </div>
+      <div id="wild-wrap">
+        <span class="hud-label">WILD</span>
+        <span id="wild-value">0</span>
+      </div>
+    </div>
+    <div id="required-letter-wrap">
+      <div class="required-label">Next word must start with:</div>
+      <div id="required-letter">A</div>
+    </div>
+    <div id="typed-wrap">
+      <div id="typed-tiles"></div>
+    </div>
+    <div id="chain-trail"></div>
+    <div id="feedback-line"></div>
+    <div id="action-buttons">
+      <button id="hint-btn" class="btn btn-small">HINT</button>
+      <button id="wild-btn" class="btn btn-small">WILD</button>
+      <button id="pause-btn" class="btn btn-small">PAUSE</button>
+      <button id="mute-btn" class="btn btn-small">MUTE</button>
+    </div>
+  </section>
+
+  <!-- Pause screen -->
+  <section id="pause-screen" class="screen hidden">
+    <div class="pause-card">
+      <h2>Paused</h2>
+      <p>Press P or click Resume to continue.</p>
+      <button id="resume-btn" class="btn btn-primary">RESUME</button>
+      <button id="restart-btn" class="btn btn-secondary">RESTART</button>
+    </div>
+  </section>
+
+  <!-- Results screen -->
+  <section id="results-screen" class="screen hidden">
+    <div class="results-card">
+      <h2>Round Over</h2>
+      <div id="final-score-wrap">
+        <span class="hud-label">FINAL SCORE</span>
+        <span id="final-score">0</span>
+      </div>
+      <div id="breakdown">
+        <div class="breakdown-row"><span>Word points</span><span id="bd-words">0</span></div>
+        <div class="breakdown-row"><span>Combo bonus</span><span id="bd-combo">0</span></div>
+        <div class="breakdown-row"><span>Loop bonuses</span><span id="bd-loops">0</span></div>
+        <div class="breakdown-row"><span>Hints used</span><span id="bd-hints">0</span></div>
+      </div>
+      <div id="stats">
+        <div class="stat"><span class="stat-label">Best chain</span><span id="st-chain">0</span></div>
+        <div class="stat"><span class="stat-label">Words played</span><span id="st-words">0</span></div>
+        <div class="stat"><span class="stat-label">Longest word</span><span id="st-longest">-</span></div>
+      </div>
+      <button id="play-again-btn" class="btn btn-primary">PLAY AGAIN</button>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
